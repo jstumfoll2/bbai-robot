@@ -1,5 +1,6 @@
-# Point this shell at the ROS master on the BeagleBone AI
+# Point this shell at the ROS master on the BeagleBone AI (laptop or server VM)
 source /opt/ros/noetic/setup.bash
-source ~/noetic-catkin-ws/devel/setup.bash
+[ -f ~/noetic-catkin-ws/devel/setup.bash ] && source ~/noetic-catkin-ws/devel/setup.bash
 export ROS_MASTER_URI=http://192.0.2.120:11311
-export ROS_IP=192.0.2.147
+# this machine's address on the route to the board, so the same file works on any machine
+export ROS_IP=$(ip route get 192.0.2.120 | sed -n 's/.* src \([0-9.]*\).*/\1/p')
