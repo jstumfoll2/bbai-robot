@@ -8,8 +8,8 @@ ROS~1 is used throughout: Melodic on the board (built from source into
 the wire for every message type used here. The board runs the ROS master, so
 the board must be brought up first. Both machines set
 \begin{lstlisting}
-ROS_MASTER_URI=http://192.168.3.120:11311
-ROS_IP=<own address>       # 192.168.3.120 on the board, 192.168.3.147 on the laptop
+ROS_MASTER_URI=http://<board-ip>:11311
+ROS_IP=<own address>       # each machine uses its own
 \end{lstlisting}
 \texttt{ROS\_IP} matters because ROS nodes advertise their own address to
 the master; without it the laptop would advertise a hostname the board cannot

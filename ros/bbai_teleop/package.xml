@@ -3,7 +3,7 @@
   <name>bbai_teleop</name>
   <version>0.1.0</version>
   <description>PS4 controller teleop for the BeagleBone AI robot: /joy and /cmd_vel from /dev/input/js*</description>
-  <maintainer email="j.stumfoll@gmail.com">Jason</maintainer>
+  <maintainer email="100043919+jstumfoll2@users.noreply.github.com">Jason</maintainer>
   <license>MIT</license>
   <buildtool_depend>catkin</buildtool_depend>
   <exec_depend>rospy</exec_depend>

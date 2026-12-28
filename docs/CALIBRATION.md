@@ -18,15 +18,15 @@ Do this on the Windows PC: the calibration tool needs a screen to show the live 
   - That's the last calibrate.py that runs on **DepthAI v2**: it picks v2 or v3 from the installed version.
 - **Why not current `main` / DepthAI v3:** with this camera's empty EEPROM, the v3 firmware crashes as soon as the sensors start. Its crash report shows `PlgSrcMipi: Invalid config steps` and `RTEMS_FATAL_SOURCE_INVALID_HEAP_FREE`.
   - v3 `main` also has a syntax typo at calibrate.py line 643.
-- **Python environment:** `C:\Users\jstum\venvs\oak-calib-v2`, Python 3.11, depthai 2.33.0, OpenCV 4.5.5.62. It's kept outside OneDrive on purpose.
+- **Python environment:** `%USERPROFILE%\venvs\oak-calib-v2`, Python 3.11, depthai 2.33.0, OpenCV 4.5.5.62. It's kept outside OneDrive on purpose.
   - Rebuild with `py -3.11 -m venv ...`, then `pip install "depthai<3" "numpy>=1.26.4,<2" opencv-python==4.5.5.62 opencv-contrib-python==4.5.5.62 scipy matplotlib "pyqt5>5,<5.15.6" Qt.py packaging requests`.
-- `C:\Users\jstum\venvs\oak-calib` (depthai v3) is still there for the Luxonis dump script only.
+- `%USERPROFILE%\venvs\oak-calib` (depthai v3) is still there for the Luxonis dump script only.
 
 ## 3. Run calibration
 
 ```powershell
-cd "C:\Users\jstum\OneDrive\Robot 2.0\Camera\calibration"
-C:\Users\jstum\venvs\oak-calib-v2\Scripts\python.exe calibrate.py -s 2.48 -ms 1.86 -brd OAK-D-LITE -ab 60 -dst C:\Users\jstum\oak-dataset
+cd "<camera folder>\calibration"
+& "$env:USERPROFILE\venvs\oak-calib-v2\Scripts\python.exe" calibrate.py -s 2.48 -ms 1.86 -brd OAK-D-LITE -ab 60 -dst "$env:USERPROFILE\oak-dataset"
 ```
 
 - It asks "This folders content will be deleted ... Proceed? (y/n)". Answer `y`.

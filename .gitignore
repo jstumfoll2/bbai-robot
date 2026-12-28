@@ -12,3 +12,4 @@ logs/
 *.pgm
 *.bag
 .vscode/
+board.env

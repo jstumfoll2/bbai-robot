@@ -143,7 +143,7 @@ the chase node. The OAK-D-Lite runs its neural network on its own Myriad X, so
 the board only receives detections. The laptop runs everything that is heavy
 but not time-critical: SLAM, the EKF and navsat transform, and RViz. The
 laptop joins the board's ROS master over Wi-Fi
-(\texttt{ROS\_MASTER\_URI=http://192.168.3.120:11311}).
+(\texttt{ROS\_MASTER\_URI=http://<board-ip>:11311}).
 
 This split follows a decision made on 1 October 2026: keep everything on the
 BeagleBone where possible, run SLAM on the laptop, and treat a Raspberry Pi~5

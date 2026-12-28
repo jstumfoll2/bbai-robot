@@ -3,7 +3,7 @@
   <name>bbai_autonomy</name>
   <version>0.1.0</version>
   <description>Autonomous mode: map the house with lidar, search it, chase the dog or kids on sight, start on boot.</description>
-  <maintainer email="j.stumfoll@gmail.com">Jason Stumfoll</maintainer>
+  <maintainer email="100043919+jstumfoll2@users.noreply.github.com">Jason Stumfoll</maintainer>
   <license>MIT</license>
   <buildtool_depend>catkin</buildtool_depend>
   <exec_depend>rospy</exec_depend>
