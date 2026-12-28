@@ -9,9 +9,9 @@ Why it's worth it:
 - **It's wired.** The board is on Wi-Fi. With the laptop, every message crosses Wi-Fi twice (board to router to laptop). With the server on Ethernet it crosses once, which helps with the dropouts we saw during exploration.
 - **More CPU.** gmapping, move_base and explore_lite all run there; the old laptop only has to draw RViz, if anything.
 
-What stays the same: the BeagleBone stays the ROS master (`http://192.0.2.120:11311`) and runs `robot.launch`, so teleop and chase still work with the server off. The server runs exactly the same `bbai_slam` files the laptop runs.
+What stays the same: the BeagleBone stays the ROS master (`http://<board-ip>:11311`) and runs `robot.launch`, so teleop and chase still work with the server off. The server runs exactly the same `bbai_slam` files the laptop runs.
 
-Example addresses below: board `192.0.2.120`, VM `192.0.2.150`. Use any free address for the VM and change it everywhere you see `.150`.
+Below, `<board-ip>` is the board's address, `<vm-ip>` a free address you pick for the VM, `<laptop-ip>` the laptop, `<router-ip>` your router, and `<user>` your login name. Put your own values in wherever you see them.
 
 ## 1. Create the VM (Proxmox web UI, https://<proxmox-ip>:8006)
 
@@ -33,13 +33,13 @@ If it says 20.04, skip to step 2. If it's 22.04 or 24.04, Noetic won't install t
    - CPU: 4 cores, **Type: host**
    - Memory: 4096 MB (8192 if you have it)
    - Network: **Bridge vmbr0**, Model **VirtIO**, **untick Firewall**
-3. Start it, open **Console**, install Ubuntu Server. Tick **Install OpenSSH server**. Username `jason`.
+3. Start it, open **Console**, install Ubuntu Server. Tick **Install OpenSSH server**. Pick a username (`<user>` below).
 
 `vmbr0` is a bridge, so the VM gets its own address on your home network, just like a physical PC. That's what ROS 1 needs: the board must be able to open connections *to* the VM, not only the other way around. Don't use NAT.
 
 ## 2. Give the VM a fixed address
 
-Easiest: in your router, add a DHCP reservation for the VM's MAC address (Proxmox: VM → Hardware → Network Device) to `192.0.2.150`, then reboot the VM.
+Easiest: in your router, add a DHCP reservation for the VM's MAC address (Proxmox: VM → Hardware → Network Device) to `<vm-ip>`, then reboot the VM.
 
 Or set it in the VM with netplan. Check the interface name with `ip -br a` (usually `ens18`), then:
 
@@ -51,30 +51,28 @@ network:
   version: 2
   ethernets:
     ens18:
-      addresses: [192.0.2.150/24]
-      routes: [{to: default, via: 192.0.2.1}]
-      nameservers: {addresses: [192.0.2.1, 1.1.1.1]}
+      addresses: [<vm-ip>/24]
+      routes: [{to: default, via: <router-ip>}]
+      nameservers: {addresses: [<router-ip>, 1.1.1.1]}
 ```
 ```bash
 sudo netplan apply
 ```
 
-(Replace `192.0.2.1` with your router's address if it's different.)
-
-From the Windows PC you can now `ssh user@192.0.2.150`. Do the rest over SSH.
+From the Windows PC you can now `ssh <user>@<vm-ip>`. Do the rest over SSH.
 
 ## 3. Basics: guest agent, clock, firewall
 
 ```bash
 sudo apt update && sudo apt install -y qemu-guest-agent chrony git
 sudo systemctl enable --now qemu-guest-agent
-sudo ufw status            # should say inactive; if not: sudo ufw allow from 192.0.2.0/24
+sudo ufw status            # should say inactive; if not: sudo ufw allow from <your-subnet>/24
 ```
 
 **Clocks matter.** ROS compares timestamps between the board and the VM. If they disagree by more than a fraction of a second, you get the same "extrapolation into the past" errors as the Wi-Fi dropout. Compare them:
 
 ```bash
-ssh debian@192.0.2.120 date +%s.%N; date +%s.%N
+ssh debian@<board-ip> date +%s.%N; date +%s.%N
 ```
 
 The two numbers should be within about 0.1 s (plus the second or so SSH takes). If the board is off by more, check `timedatectl` on the board; it should say `System clock synchronized: yes`.
@@ -97,7 +95,9 @@ sudo apt install -y ros-noetic-ros-base ros-noetic-gmapping ros-noetic-hector-sl
 ```bash
 git clone https://github.com/jstumfoll2/bbai-robot.git ~/bbai-robot
 cp -r ~/bbai-robot/laptop/bbai_slam ~/bbai_slam
-scp -r user@192.0.2.147:~/bbai_slam/maps ~/bbai_slam/     # maps made on the laptop
+scp -r <user>@<laptop-ip>:~/bbai_slam/maps ~/bbai_slam/     # maps made on the laptop
+cp ~/bbai_slam/board.env.example ~/bbai_slam/board.env
+nano ~/bbai_slam/board.env       # set BBAI_BOARD_IP to the board's address
 echo 'source ~/bbai_slam/env.sh' >> ~/.bashrc
 source ~/bbai_slam/env.sh
 ```
@@ -105,7 +105,7 @@ source ~/bbai_slam/env.sh
 `env.sh` now works out its own address (`ROS_IP`) from whichever machine it runs on, so the same file works on the laptop and the VM. Check it:
 
 ```bash
-echo $ROS_IP          # should print 192.0.2.150
+echo $ROS_IP          # should print the VM's address
 ```
 
 ## 6. Test the link both ways
@@ -130,7 +130,7 @@ rostopic echo /map -n1 | head -5     # map data published by the VM
 rosnode ping -c3 /slam_gmapping
 ```
 
-If `rostopic list` works but `/map` never arrives on the board, the board can't reach the VM. Check the VM's firewall, that `ROS_IP` on the VM is `192.0.2.150`, and that the VM network is `vmbr0` and not NAT.
+If `rostopic list` works but `/map` never arrives on the board, the board can't reach the VM. Check the VM's firewall, that `ROS_IP` on the VM is `<vm-ip>`, and that the VM network is `vmbr0` and not NAT.
 
 ## 7. Run mapping from the VM
 
@@ -158,7 +158,7 @@ roslaunch foxglove_bridge foxglove_bridge.launch port:=8765
 
 On the PC:
 1. Install Foxglove from https://foxglove.dev/download and sign in (free account).
-2. **Open connection → Foxglove WebSocket**, URL `ws://192.0.2.150:8765`.
+2. **Open connection → Foxglove WebSocket**, URL `ws://<vm-ip>:8765`.
 3. Add a **3D** panel. In its settings set **Display frame** to `map`, and turn on `/map`, `/scan`, the move_base plan topics, and `/explore/frontiers`. Add an **Image** panel for the camera when that's publishing.
 4. Save the layout so you don't have to set it up again.
 
@@ -185,7 +185,7 @@ Inside, run the `apt install` line from step 4 (without `sudo`), then continue f
 
 | Symptom | Cause |
 |---|---|
-| `rostopic list` hangs | Board not running `robot.launch`, or VM can't reach `192.0.2.120` |
+| `rostopic list` hangs | Board not running `robot.launch`, or VM can't reach `<board-ip>` |
 | Topics listed but `echo` shows nothing | Board can't reach the VM back: firewall, `ROS_IP`, or NAT instead of `vmbr0` |
 | "Extrapolation into the past" | Clocks differ between board and VM, or the board's Wi-Fi dropped |
 | Robot jumps between two positions | SLAM running on both the laptop and the VM |

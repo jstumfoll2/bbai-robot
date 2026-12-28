@@ -23,7 +23,7 @@ _Last updated: 2026-10-01_
 
 | Area | Status |
 |---|---|
-| Board OS | Debian 10 Buster, kernel 4.14.108-ti-r136 (2020 TIDL image). On Wi-Fi at 192.0.2.120; Cloud9 on :3000 |
+| Board OS | Debian 10 Buster, kernel 4.14.108-ti-r136 (2020 TIDL image). On Wi-Fi; Cloud9 on :3000 |
 | Device tree | Custom `am5729-beagleboneai-roboticscape.dts` in `~/src/BeagleBoard-DeviceTrees`, built with `udt.sh` and booted through `uEnv.txt` |
 | librobotcontrol | Local branch `v1.1_AIfixes`: 1 commit (2022-11-19) plus uncommitted PRU, encoder and servo fixes. Never pushed |
 | Motors and encoders | Working with the basic librobotcontrol test programs (simple movement) |

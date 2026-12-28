@@ -2,7 +2,7 @@
 """Save RGB stills at several manual lens positions (plus autofocus) and count ChArUco markers in each.
 
 Used to debug "color camera finds 0 markers" during calibration. Output: Camera/debug/*.jpg
-Run with the depthai v2 env: C:/Users/user/venvs/oak-calib-v2/Scripts/python.exe rgb_focus_probe.py
+Run with the depthai v2 env: %USERPROFILE%/venvs/oak-calib-v2/Scripts/python.exe rgb_focus_probe.py
 """
 import os, time
 import cv2

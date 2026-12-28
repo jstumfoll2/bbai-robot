@@ -3,7 +3,7 @@
 # No saved map -> explore (map the house, save it). Saved map -> patrol (localize, search).
 # Waits for the robot, and restarts everything when the robot reboots (new roscore).
 # Run by bbai-host@<user>.service, or by hand. Ctrl-C to stop.
-source ~/bbai_slam/env.sh
+source ~/bbai_slam/env.sh || exit 1
 source ~/autonomy_ws/devel/setup.bash --extend
 MAPS=${BBAI_MAP_DIR:-$HOME/bbai_slam/maps}
 mkdir -p "$MAPS"
