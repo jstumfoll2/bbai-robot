@@ -4,11 +4,11 @@ Read this together with `GOALS.md`. It is for anyone (or any new Claude thread) 
 
 ## Access
 
-- **BeagleBone AI:** Wi-Fi `192.0.2.120`, user `debian`. Cloud9 IDE at http://192.0.2.120:3000.
+- **BeagleBone AI:** on Wi-Fi, user `debian`. Cloud9 IDE at `http://<board-ip>:3000`.
   - Serial debug console on PC **COM3**, 115200 8N1. Only one program can hold COM3 at a time, so close PuTTY before Claude uses it.
   - sudo needs the password, so Claude asks Jason to run sudo commands.
-  - SSH key login works from the PC (`user@pc` ed25519 key, added 2026-10-01): `ssh debian@192.0.2.120`. To add the laptop, run `ssh-copy-id debian@192.0.2.120` from it.
-- **PC:** `C:\Users\user\oak-venv` is Python 3.11 with depthai **3.10.0** (v3), for calibration tools. gh CLI is logged in as jstumfoll2.
+  - SSH key login works from the PC (ed25519 key, added 2026-10-01): `ssh debian@<board-ip>`. To add the laptop, run `ssh-copy-id debian@<board-ip>` from it.
+- **PC:** `%USERPROFILE%\oak-venv` is Python 3.11 with depthai **3.10.0** (v3), for calibration tools. gh CLI is logged in as jstumfoll2.
 - **Ubuntu laptop:** ROS tools for lidar SLAM. Address and ROS version not recorded yet.
 
 ## Board software

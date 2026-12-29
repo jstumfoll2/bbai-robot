@@ -1,13 +1,15 @@
 # Robot command cheat sheet
 
-Board `debian@192.0.2.120` · Laptop `user@192.0.2.147` · Master `http://192.0.2.120:11311`
+Board `debian@<board-ip>` · Laptop `<user>@<laptop-ip>` · Master `http://<board-ip>:11311`
+
+The laptop and VM read the board address from `~/bbai_slam/board.env` (copy `board.env.example` and fill it in).
 
 ## Board (BeagleBone AI)
 
 ### ROS env (every new terminal; .bashrc points the master at the laptop)
 | Command | What |
 |---|---|
-| `export ROS_MASTER_URI=http://192.0.2.120:11311 ROS_IP=192.0.2.120` | Use the board as master |
+| `export ROS_MASTER_URI=http://<board-ip>:11311 ROS_IP=<board-ip>` | Use the board as master |
 | `source ~/teleop_ws/devel/setup.bash` | Before teleop commands |
 | `source ~/chase_ws/devel/setup.bash` | Before chase commands |
 
@@ -98,7 +100,7 @@ Board `debian@192.0.2.120` · Laptop `user@192.0.2.147` · Master `http://192.0.
 | `rostopic echo /odometry/global -n1` | Fused position |
 | `rviz -d ~/bbai_slam/slam.rviz` | RViz only |
 
-## Server VM (Proxmox, Ubuntu 20.04, ROS Noetic) · `user@192.0.2.150`
+## Server VM (Proxmox, Ubuntu 20.04, ROS Noetic) · `<user>@<vm-ip>`
 | Command | What |
 |---|---|
 | `source ~/bbai_slam/env.sh` | Point ROS at the board |
@@ -111,9 +113,9 @@ Board `debian@192.0.2.120` · Laptop `user@192.0.2.147` · Master `http://192.0.
 | Command | What |
 |---|---|
 | `~/autonomy_ws/src/bbai_autonomy/systemd/host_autonomy.sh` | Run by hand: maps if no saved map, else patrols |
-| `sudo systemctl start bbai-host@jason` / `stop` | Start / stop it |
-| `sudo systemctl enable bbai-host@jason` | Run it at boot |
-| `journalctl -u bbai-host@jason -f` | Its log |
+| `sudo systemctl start bbai-host@$USER` / `stop` | Start / stop it |
+| `sudo systemctl enable bbai-host@$USER` | Run it at boot |
+| `journalctl -u bbai-host@$USER -f` | Its log |
 | `rostopic pub -1 /autonomy/command std_msgs/String save` | Finish mapping now, save, patrol |
 | `rostopic pub -1 /autonomy/command std_msgs/String remap` | Forget the map, map again |
 | `rostopic pub -1 /autonomy/command std_msgs/String home` | Robot is at the mapping start spot |
@@ -126,14 +128,14 @@ Board `debian@192.0.2.120` · Laptop `user@192.0.2.147` · Master `http://192.0.
 ## PC (Windows)
 | Command | What |
 |---|---|
-| `ssh debian@192.0.2.120` | Board shell |
-| `ssh user@192.0.2.147` | Laptop shell |
-| `ssh user@192.0.2.150` | Server VM shell |
-| Foxglove → `ws://192.0.2.150:8765` | View map, scan, plan |
-| http://192.0.2.120:3000 | Cloud9 IDE on the board |
+| `ssh debian@<board-ip>` | Board shell |
+| `ssh <user>@<laptop-ip>` | Laptop shell |
+| `ssh <user>@<vm-ip>` | Server VM shell |
+| Foxglove → `ws://<vm-ip>:8765` | View map, scan, plan |
+| `http://<board-ip>:3000` | Cloud9 IDE on the board |
 | PuTTY COM3, 115200 | Board serial console |
-| `cd "%USERPROFILE%\OneDrive\Robot 2.0\Camera\calibration"` | OAK calibration folder |
-| `C:\Users\user\venvs\oak-calib-v2\Scripts\python.exe calibrate.py -s 2.48 -ms 1.86 -brd OAK-D-LITE -ab 60 -dst C:\Users\user\oak-dataset -rlp cam_a=72 rgb=72` | OAK self-calibration (camera on PC; see Camera/CALIBRATION.md) |
+| `cd "<camera folder>\calibration"` | OAK calibration folder |
+| `%USERPROFILE%\venvs\oak-calib-v2\Scripts\python.exe calibrate.py -s 2.48 -ms 1.86 -brd OAK-D-LITE -ab 60 -dst %USERPROFILE%\oak-dataset -rlp cam_a=72 rgb=72` | OAK self-calibration (camera on PC; see Camera/CALIBRATION.md) |
 
 ## PS4 controller
 | Input | What |
