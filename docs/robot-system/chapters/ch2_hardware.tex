@@ -54,7 +54,8 @@ P9.13 muxed to \texttt{pr2\_pru0\_gpo15} (mode 13) & Motor 1 direction~B. The
   the header; the only usable function is a PRU output (\S\ref{sec:pru}). \\
 \texttt{PIN\_INPUT\_PULLUP} on all 8 encoder pins (eQEP1A/B, eQEP2A/B,
   eQEP3A/B, PRU1 gpi16/18) & The A1230 outputs are open-drain and need a
-  pull-up. Without it no encoder counted at all (2026-10-01). \\
+  pull-up. The cape has none on these lines, so the encoders count only with
+  this setting on. \\
 \texttt{\&uart6} enabled & Bluetooth HCI for the BCM43455. It had been
   commented out in the base \texttt{.dts} in 2022 for an unrecorded reason;
   re-enabled and tested on 2026-10-01. \\
